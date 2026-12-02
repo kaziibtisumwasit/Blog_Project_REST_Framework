@@ -55,10 +55,25 @@ class PostDetail(APIView):
             serializer = serializers.PostSerializer(post)
             return Response(serializer.data)
         
+        
+        ## put means update data.
         def put(self, request , pk , format = None):
+            print("inside PUT method in postdetail")
             post = self.get_object(pk=pk)
             serializer = serializers.PostSerializer(post, data=request.data)
             if serializer.is_valid():
                 serializer.save()
                 return Response(serializer.data)
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        
+        
+        
+        def delete(self, request , pk , format = None):
+            print("inside Delete Method in postDetail")
+            post = self.get_object(pk=pk)
+            post.delete()
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        
+            ## Example of filtering data in django rest framework
+            # post = Post.objects.filter(title='django') ## filter by title , django name er title er sob post ashbe
+            
