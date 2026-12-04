@@ -23,4 +23,8 @@ urlpatterns = [
     path("api/posts/", include("posts.urls")),
     path("api/account/", include("account.urls")),
     path("api-auth/", include("rest_framework.urls")),  # Add this line for DRF's login/logout views
+    path("api/auth/", include("dj_rest_auth.urls")),  # Add this line for dj-rest-auth endpoints    
+    path("api/auth/registration/", include("dj_rest_auth.urls")),  # Add this line for registration endpoints
+    
+
 ]

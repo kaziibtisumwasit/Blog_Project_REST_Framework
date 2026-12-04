@@ -15,7 +15,7 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-AUTH_USER_MODEL = 'account.CustomUser'
+AUTH_USER_MODEL = "custom_account.CustomUser"
 
 
 # Quick-start development settings - unsuitable for production
@@ -44,6 +44,15 @@ INSTALLED_APPS = [
     
     "rest_framework",
     "corsheaders",
+    "rest_framework.authtoken",
+    "dj_rest_auth", 
+    "django.contrib.sites",  # Add this line for django-allauth
+    "allauth",  # Add this line for django-allauth
+    "allauth.account",  # Add this line for django-allauth  
+    "allauth.socialaccount",  # Add this line for django-allauth
+    "dj_rest_auth.registration",  # Add this line for registration endpoints
+    
+    
 ]
 
 ## backend & frontend jodi alada banano hoi. backend er api call jate frontend er origin theke accept kore. tai corsheaders add kora hoi.
@@ -77,19 +86,23 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication",
-        "rest_framework.authentication.BasicAuthentication",
+        "rest_framework.authentication.TokenAuthentication",
     ],
 }
+
+
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "corsheaders.middleware.CorsMiddleware",
+    "allauth.account.middleware.AccountMiddleware",  # Add this line
 ]
 
 ROOT_URLCONF = "blog_project_5.urls"
@@ -104,12 +117,21 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "djago.template.context_processors.request",  # Add this line for django-allauth
+                
             ],
         },
     },
 ]
 
+
+
 WSGI_APPLICATION = "blog_project_5.wsgi.application"
+
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # For development, emails will be printed to the console
+SITE_ID = 1  # Required for django-allauth
+
 
 
 # Database
@@ -163,3 +185,10 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+
+
+
+## install for token authentication
+## python -m pip install dj-rest-auth 
