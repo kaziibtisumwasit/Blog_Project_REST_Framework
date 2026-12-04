@@ -21,5 +21,6 @@ from django.urls import path , include
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/posts/", include("posts.urls")),
-    path("api/account/", include("account.urls"))
+    path("api/account/", include("account.urls")),
+    path("api-auth/", include("rest_framework.urls")),  # Add this line for DRF's login/logout views
 ]

@@ -5,13 +5,14 @@ from .models import Post
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.status import HTTP_404_NOT_FOUND
-
+from . import permissions
 
 
 # Create your views here.
 
 
 class PostList(APIView):
+    permission_classes = [permissions.IsAuthorOrReadOnly] ## only author can edit or delete the post. other user can only read the post.
     # queryset = Post.objects.all()
     # serializer_class = serializers.PostSerializer
     ## format = None // Jekono type er data accept korbe ei view
@@ -41,6 +42,9 @@ class PostList(APIView):
 ## filter e list of object ba queryset pabo.
 
 class PostDetail(APIView):
+    
+        permission_classes = [permissions.IsAuthorOrReadOnly] ## only author can edit or delete the post. other user can only read the post.
+    
         def get_object(self, pk):
               
             try:

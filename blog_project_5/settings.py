@@ -43,13 +43,41 @@ INSTALLED_APPS = [
     "posts",
     
     "rest_framework",
+    "corsheaders",
 ]
+
+## backend & frontend jodi alada banano hoi. backend er api call jate frontend er origin theke accept kore. tai corsheaders add kora hoi.
+##example : API banano django diye, frontend er react theke call kora. tai corsheaders add kora hoi.
 
 
 ## Defalult Permission Class 
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
+    ],
+}
+
+
+CORS_ORIGIN_WHITELIST = (
+    "http://localhost:3000",
+    "http://localhost:8000",
+    
+)
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:3000",
+    "http://localhost:8000",
+]
+
+
+## only authenticated user can access the api. If user is not authenticated then it will return 403 error.
+REST_FRAMEWORK = {
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
     ],
 }
 
@@ -61,6 +89,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
 ]
 
 ROOT_URLCONF = "blog_project_5.urls"
